@@ -1,0 +1,221 @@
+@import '@/styles/variables.less';
+@import '@/styles/mixins.less';
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: @text-tertiary;
+  font-size: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; 
+  padding: 16px 20px; /* 进一步增加左右基础边距，避免文字碰壁 */
+}
+
+.msgItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px; /* 进一步缩小头像与内容之间的间距，让对话感更紧凑 */
+  width: 100%;
+
+  /* 头像样式：更精致小巧 */
+  .avatarContainer {
+    flex-shrink: 0;
+    width: 32px; /* 缩小头像尺寸 */
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: @bg-secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+
+    .avatarImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatarPlaceholder {
+      font-size: 16px;
+    }
+  }
+
+  /* 消息内容区：占据剩余所有空间，以支持内部真正的右对齐 */
+  .msgContent {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* 关键修复：需要 100% 宽度，否则会被气泡内容收缩 */
+    max-width: calc(100% - 44px); 
+  }
+
+  .role {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px; /* 稍微拉开与气泡间隙 */
+    width: 100%;
+
+    .name {
+      font-size: 11px; /* 稍微缩小名字字号，更显精细 */
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .time {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  .bubble {
+    width: fit-content; /* 气泡贴合内容 */
+    padding: 8px 14px; /* 进一步压缩原本 10px 16px 的内外边距 */
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    word-break: break-word;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    &.interrupted {
+      opacity: 0.6;
+    }
+
+    .uploadedImage {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      object-fit: contain;
+      display: block;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .imagePlaceholderMsg {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: -2px -4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      .imageIcon {
+        display: flex;
+        align-items: center;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .interruptTag {
+    display: block;
+    font-size: 9px;
+    color: @warning;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .actionBar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px; /* 减小操作栏与气泡的间距 */
+    opacity: 0.4;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &.bot {
+    flex-direction: row;
+    
+    .avatarContainer {
+      border-color: rgba(@brand-primary, 0.3);
+      background: linear-gradient(135deg, @bg-secondary, lighten(@bg-secondary, 5%));
+    }
+    
+    .msgContent {
+      align-items: flex-start;
+    }
+    
+    .role {
+      flex-direction: row;
+      justify-content: flex-start;
+    }
+    
+    .bubble {
+      background: @bg-secondary;
+      color: @text-primary;
+      border-top-left-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  &.user {
+    flex-direction: row-reverse;
+    
+    .avatarContainer {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .msgContent {
+      align-items: flex-end; 
+    }
+    
+    .role {
+      flex-direction: row-reverse;
+      justify-content: flex-start; /* 重点修复：让 “我 时间” 完全靠右对齐 */
+    }
+    
+    .bubble {
+      background: linear-gradient(135deg, @brand-primary, darken(@brand-primary, 6%));
+      color: #fff;
+      border-top-right-radius: 4px;
+      box-shadow: 0 3px 10px rgba(@brand-primary, 0.2);
+    }
+    
+    .actionBar {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .copyBtn,
+  .feedbackBtn {
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+  }
+
+  .feedbackActive {
+    color: #fff !important;
+    background: rgba(@brand-primary, 0.5) !important;
+  }
+}

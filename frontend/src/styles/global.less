@@ -1,0 +1,92 @@
+@import './variables.less';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  font-size: 16px;
+  color: @text-primary;
+  background-color: @bg-primary;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom); /* iOS < 11.2 */
+  padding-bottom: env(safe-area-inset-bottom); /* iOS >= 11.2 */
+}
+
+/* 禁止文字选中 */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 滚动容器 */
+.scroll-container {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Ant Design Mobile 全局变量覆盖 */
+:root {
+  --adm-color-primary: @brand-primary;
+  --adm-font-family: inherit;
+}
+
+/* Dialog 暗色适配 */
+.adm-dialog {
+  color: @text-primary;
+  --adm-center-popup-background-color: @bg-secondary;
+  --adm-color-background: @bg-secondary;
+  --adm-color-text: @text-secondary;
+  --adm-color-border: @border-color;
+  --adm-color-weak: @text-tertiary;
+  
+  .adm-dialog-body {
+    padding-top: 24px;
+  }
+
+  .adm-dialog-title {
+    color: @text-primary;
+  }
+
+  .adm-dialog-content {
+    color: @text-secondary;
+  }
+  
+  .adm-dialog-footer {
+    border-top: 1px solid @border-color;
+    
+    .adm-dialog-footer-item {
+      color: @brand-primary;
+      font-weight: 500;
+      background: transparent;
+      
+      &:active {
+        background-color: @bg-active;
+      }
+      
+      &:not(:last-child) {
+        border-right: 1px solid @border-color;
+      }
+    }
+  }
+}

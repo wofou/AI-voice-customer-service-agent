@@ -1,0 +1,275 @@
+@import '@/styles/variables.less';
+@import '@/styles/mixins.less';
+
+.markdownContainer {
+  font-size: 15px;
+  line-height: 1.6;
+  color: inherit;
+  word-wrap: break-word;
+  word-break: break-all; // 防止超长单词撑破导致水平滚动
+  
+  // 标题
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  
+  h1 { font-size: 1.5em; }
+  h2 { font-size: 1.3em; }
+  h3 { font-size: 1.1em; }
+
+  // 段落
+  p {
+    margin-top: 0;
+    margin-bottom: 6px; /* 减小段落间的间距 */
+    &:last-child {
+      margin-bottom: 0; /* 必须为 0，防止最后一个段落撑大外层气泡的 bottom padding */
+    }
+  }
+
+  // 粗体
+  strong {
+    font-weight: 600;
+    color: @text-primary;
+  }
+
+  // 引用块
+  blockquote {
+    padding: 8px 12px;
+    margin: 12px 0;
+    color: @text-secondary;
+    border-left: 4px solid @brand-primary;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 0 @radius-sm @radius-sm 0;
+    
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // 列表
+  ul, ol {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding-left: 24px;
+  }
+  
+  li {
+    margin-bottom: 4px;
+    &::marker {
+      color: @text-secondary;
+    }
+  }
+
+  // 超链接
+  .link {
+    color: @brand-primary;
+    text-decoration: none;
+    &:hover, &:active {
+      text-decoration: underline;
+    }
+  }
+
+  // 行内代码
+  .inlineCode {
+    padding: 2px 6px;
+    margin: 0 2px;
+    font-size: 0.9em;
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: #e5c07b; // 暗金色
+  }
+
+  // 代码块包装器
+  .codeBlockWrapper {
+    margin: 12px 0;
+    background-color: #1e1e1e; // 深色背景
+    border-radius: @radius-md;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .codeBlockHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .codeLang {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .codeCopyBtn {
+    background: transparent;
+    border: none;
+    color: @brand-primary;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    &:active {
+      background-color: rgba(67, 97, 238, 0.2);
+    }
+  }
+
+  .pre {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    background-color: transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .codeBlock {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 13px;
+    color: #abb2bf; // 默认浅灰代码色
+    line-height: 1.5;
+    tab-size: 4;
+  }
+
+  // 表格
+  .tableWrapper {
+    margin: 12px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    th {
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: @text-primary;
+    }
+    
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+  }
+
+  // 分割线
+  hr {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    margin: 16px 0;
+  }
+
+  // ======== 图片渲染 ========
+  .imageWrapper {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+    position: relative;
+    border-radius: @radius-md;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .inlineImage {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    border-radius: @radius-md;
+    object-fit: contain;
+  }
+
+  .imageFallback {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px 16px;
+    color: @text-secondary;
+    font-size: 13px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: @radius-md;
+  }
+
+  .imageCaption {
+    display: block;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: @text-secondary;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+// ======== 全屏图片查看弹层 ========
+.imageOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease;
+}
+
+.imageOverlayImg {
+  max-width: 92vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.imageOverlayClose {
+  position: absolute;
+  top: env(safe-area-inset-top, 16px);
+  right: 16px;
+  margin-top: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

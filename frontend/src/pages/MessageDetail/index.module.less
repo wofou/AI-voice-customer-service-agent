@@ -1,0 +1,175 @@
+@import '@/styles/variables.less';
+@import '@/styles/mixins.less';
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: @bg-primary;
+}
+
+.navHeader {
+    background-color: @bg-secondary;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+
+    /* 针对 antd-mobile NavBar 的覆盖 */
+    :global(.adm-nav-bar) {
+        /* 控制左右内边距，原生默认通常是 12px 或 16px */
+        padding: 0 12px;
+    }
+
+    :global(.adm-nav-bar-title) {
+        color: @text-primary;
+    }
+    :global(.adm-nav-bar-back-arrow) {
+        color: @text-primary;
+    }
+    :global(.adm-nav-bar-right) {
+        padding-right: 0 !important;
+        margin-right: -8px; /* 通过负边距吃掉原生的预留空间强制贴紧 */
+        justify-content: flex-end;
+    }
+}
+
+.loadingWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: @text-tertiary;
+
+    .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        border-top-color: var(--adm-color-primary, #1677ff);
+        animation: spin 1s linear infinite;
+        margin-bottom: 16px;
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.messageList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 12px;
+    .no-scrollbar();
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.emptyTip {
+    text-align: center;
+    color: @text-tertiary;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+.messageWrapper {
+    display: flex;
+    flex-direction: column;
+
+    // 连续同角色消息紧凑排列
+    &.compact {
+        margin-top: -8px; // 抓消 gap 并缩小间距
+    }
+}
+
+.avatarHidden {
+    visibility: hidden;
+}
+
+.timeDivider {
+    text-align: center;
+    font-size: 12px;
+    color: @text-tertiary;
+    margin-bottom: 12px;
+}
+
+.messageRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 100%;
+
+    .avatar {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .bubble {
+        max-width: calc(100% - 88px); // 头像 36 + 间距 8 + 外侧留白
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 15px;
+        line-height: 1.5;
+        word-break: break-word;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        .content {
+            :global(p) {
+                margin: 0;
+                &:not(:last-child) {
+                    margin-bottom: 4px;
+                }
+            }
+            :global(pre) {
+                background: rgba(0, 0, 0, 0.2);
+                padding: 10px;
+                border-radius: 6px;
+                overflow-x: auto;
+                margin: 8px 0;
+            }
+            :global(code) {
+                font-family: monospace;
+                background: rgba(0, 0, 0, 0.1);
+                padding: 2px 4px;
+                border-radius: 4px;
+            }
+        }
+    }
+
+    // 用户消息（右侧）
+    &.rowUser {
+        flex-direction: row-reverse;
+        
+        .bubble {
+            background-color: var(--adm-color-primary, #1677ff);
+            color: #fff;
+            border-top-right-radius: 2px;
+        }
+
+        .avatar {
+            background: rgba(var(--adm-color-primary-rgb, 22, 119, 255), 0.2);
+        }
+    }
+
+    // AI 消息（左侧）
+    &.rowAi {
+        flex-direction: row;
+
+        .bubble {
+            background-color: @bg-secondary;
+            color: @text-primary;
+            border-top-left-radius: 2px;
+        }
+
+        .avatar {
+            background: rgba(255, 255, 255, 0.08);
+        }
+    }
+}

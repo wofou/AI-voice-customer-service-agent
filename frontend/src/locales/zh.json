@@ -1,0 +1,73 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "error": "加载失败，请重试",
+    "retry": "重试",
+    "cancel": "取消",
+    "confirm": "确定",
+    "copySuccess": "已复制",
+    "copyFail": "复制失败"
+  },
+  "nav": {
+    "course": "课程介绍",
+    "chat": "开始对话",
+    "history": "历史",
+    "profile": "我的"
+  },
+  "chat": {
+    "title": "AI助手",
+    "ready": "准备就绪",
+    "connecting": "AI助手 准备中，请稍候...",
+    "thinking": "AI助手 思考中...",
+    "talking": "AI助手 正在说话",
+    "listening": "AI助手 正在聆听",
+    "inputPlaceholder": "输入消息或发送图片...",
+    "inputPlaceholderLogin": "注册后继续对话",
+    "sendFail": "发送失败，请重试",
+    "connectFail": "连接失败",
+    "serviceError": "服务异常",
+    "botName": "AI助手",
+    "myName": "我",
+    "micOn": "语音已开启",
+    "micOff": "语音已关闭",
+    "subtitleOn": "字幕已开启",
+    "subtitleOff": "字幕已关闭",
+    "btnEnd": "结束",
+    "btnMicOn": "语音开",
+    "btnMicOff": "语音关",
+    "btnSubtitle": "字幕"
+  },
+  "profile": {
+    "login": "注册/登录",
+    "checkin": "积分签到",
+    "guestTitle": "游客身份",
+    "freeChats": "当前剩余免费对话: {{remaining}} / {{total}} 轮",
+    "rights": "AI助手 免费开放中",
+    "rightsDesc": "不限量享受最新大模型推理与对话功能",
+    "settingsTitle": "系统设置",
+    "autoSpeech": "收到回复自动播放语音",
+    "showSubtitle": "显示字幕",
+    "language": "语言 / Language",
+    "languageSub": "当前语言",
+    "about": "关于我们",
+    "logout": "退出登录",
+    "saved": "已保存",
+    "saveFail": "保存失败",
+    "voiceDefault": "默认音色",
+    "voiceCancan": "灿灿 (活泼女声)",
+    "voiceZixin": "梓辛 (沉稳男声)",
+    "callAndDisplay": "通话与展示",
+    "subtitleDesc": "在对话过程中显示文字字幕",
+    "aiVoiceSettings": "AI 声音设置",
+    "speedAdjust": "语速调节",
+    "volumeAdjust": "音量调节",
+    "pitchAdjust": "音调调节",
+    "voiceOverride": "专属音色覆盖",
+    "voiceOverrideDesc": "若选择具体音色，将覆盖 AI 原有设定的声音。",
+    "guestHintSettings": "提示：您当前未登录，偏好设置仅在本地生效。登录后可跨设备同步。"
+  },
+  "messages": {
+    "title": "我的消息",
+    "empty": "暂无会话记录，快去和AI助手聊天吧！"
+  }
+}

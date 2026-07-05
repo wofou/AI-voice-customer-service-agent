@@ -1,0 +1,73 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Failed to load, please retry",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "OK",
+    "copySuccess": "Copied",
+    "copyFail": "Copy Failed"
+  },
+  "nav": {
+    "course": "Course Intro",
+    "chat": "Start Chat",
+    "history": "History",
+    "profile": "Profile"
+  },
+  "chat": {
+    "title": "DongWang AI",
+    "ready": "Ready",
+    "connecting": "Preparing AI, please wait...",
+    "thinking": "Thinking...",
+    "talking": "Talking...",
+    "listening": "Listening...",
+    "inputPlaceholder": "Type message or send image...",
+    "inputPlaceholderLogin": "Register to continue",
+    "sendFail": "Failed to send",
+    "connectFail": "Connection failed",
+    "serviceError": "Service exception",
+    "botName": "DongWang AI",
+    "myName": "Me",
+    "micOn": "Microphone on",
+    "micOff": "Microphone off",
+    "subtitleOn": "Subtitles enabled",
+    "subtitleOff": "Subtitles disabled",
+    "btnEnd": "End",
+    "btnMicOn": "Mic On",
+    "btnMicOff": "Mic Off",
+    "btnSubtitle": "Subtitle"
+  },
+  "profile": {
+    "login": "Login / Register",
+    "checkin": "Points Check-in",
+    "guestTitle": "Guest Status",
+    "freeChats": "Free chats remaining: {{remaining}} / {{total}}",
+    "rights": "AI is free to use",
+    "rightsDesc": "Enjoy unlimited access to the latest large models.",
+    "settingsTitle": "System Settings",
+    "autoSpeech": "Auto-play reply audio",
+    "showSubtitle": "Show Subtitles",
+    "language": "Language",
+    "languageSub": "Current Language",
+    "about": "About Us",
+    "logout": "Log Out",
+    "saved": "Saved successfully",
+    "saveFail": "Failed to save",
+    "voiceDefault": "Default Voice",
+    "voiceCancan": "Cancan (Lively Female)",
+    "voiceZixin": "Zixin (Calm Male)",
+    "callAndDisplay": "Call & Display",
+    "subtitleDesc": "Show text subtitles during conversation",
+    "aiVoiceSettings": "AI Voice Settings",
+    "speedAdjust": "Speech Speed",
+    "volumeAdjust": "Volume",
+    "pitchAdjust": "Pitch",
+    "voiceOverride": "Exclusive Voice Override",
+    "voiceOverrideDesc": "Selecting a specific voice will override the AI's default voice setting.",
+    "guestHintSettings": "Note: You are not logged in. Preferences will only apply locally. Log in to sync across devices."
+  },
+  "messages": {
+    "title": "My Messages",
+    "empty": "No history found. Start chatting now!"
+  }
+}

@@ -1,0 +1,111 @@
+# ============ 通用 ============
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+*~
+
+# ============ Python / 后端 ============
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# 环境变量（含密钥，绝对不能提交）
+backend/.env
+
+# 临时修复/调试脚本（一次性用途，不入库）
+backend/fix_*.py
+backend/test_*.py
+backend/perf_probe.py
+backend/vefaas_debug.py
+
+# 调试产物（JSON 日志等临时输出）
+backend/vefaas_logs.json
+backend/vefaas_output.json
+
+# 上传文件 & 测试数据（体积大，不入库）
+backend/data/videos/
+backend/data/covers/
+backend/data/*.mp4
+backend/data/*.mp3
+backend/static/
+
+# ============ Node / 前端 ============
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# 前端构建/调试日志（不入库）
+frontend/build.log
+frontend/build2.log
+frontend/build_error.log
+frontend/build_error_log.txt
+frontend/tsc_errors.log
+frontend/vite_build_error.log
+frontend/vite_error.log
+frontend/vite_error.txt
+
+# 前端临时测试脚本
+frontend/test_*.mjs
+frontend/test_*.js
+
+# 管理后台
+admin-frontend/node_modules/
+admin-frontend/dist/
+admin-frontend/.vite/
+
+# ============ Docker ============
+*.tar
+docker-compose.override.yml
+
+# ============ SSL 证书（绝对不能提交） ============
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ============ IDE / 工具 ============
+.vscode/
+.idea/
+*.code-workspace
+.gemini/
+.agents/
+.agent/
+
+# ============ 临时文档（非正式文档） ============
+feature.md
+FEATURE.md
+plan.md
+IDEA.md
+ai_optimization_report.md
+stitch_login.html
+
+# ============ 根目录临时脚本 ============
+migrate_avatar.py
+
+# ============ 数据库 dump（体积大） ============
+*.dump
+*.sql.gz
+
+# ============ 旧项目参考（体积大） ============
+README/node_modules/
+README/package-lock.json
+
+# ============ 根目录工具配置（本地开发用） ============
+.env
+.pyre_configuration
+.pyre/

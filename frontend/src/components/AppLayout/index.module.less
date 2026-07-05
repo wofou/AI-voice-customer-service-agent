@@ -1,0 +1,17 @@
+.appLayout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-primary, #121212);
+}
+
+.mainContent {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* 预留底部 Tab 栏的高度，防止内容被遮挡 */
+    padding-bottom: 60px;
+}

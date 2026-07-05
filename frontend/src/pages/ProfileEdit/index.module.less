@@ -1,0 +1,122 @@
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f5f5f5; /* 类似 Profile 的背景暗色调？Wait, Profile is dark mode maybe? Let's check Profile later and fix colors */
+    // Will adjust colors after checking auth/Profile dark mode
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 适配暗色主题的 NavBar */
+.navBar {
+    background-color: #1c1c1e;
+    --adm-color-text: #fff;
+    --adm-color-primary: #fff;
+    border-bottom: 1px solid #333;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    background-color: #121212; /* Dark theme */
+    color: #fff;
+}
+
+.section {
+    background: #1c1c1e;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.sectionTitle {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ccc;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+.avatarRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+}
+
+.label {
+    font-size: 15px;
+    color: #eee;
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.avatarWrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background: #2a2a2d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #4a4a4f;
+}
+
+.avatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatarPlaceholder {
+    font-size: 32px;
+}
+
+.avatarOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.inputRow {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+    
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .input {
+        flex: 1;
+        --adm-color-text: #fff;
+        --adm-color-placeholder: #666;
+        --caret-color: #6366f1;
+    }
+}
+
+.saveBtn {
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+.submitBtn {
+    margin-top: 24px;
+    border-radius: 8px;
+}
